@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Drift — a space exploration game</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div class="res">
+      <span class="res-label">FUEL</span>
+      <div class="bar"><div id="fuelFill" class="fill fuel"></div></div>
+      <span id="fuelNum" class="res-num">100</span>
+    </div>
+    <div class="res">
+      <span class="res-label">HULL</span>
+      <div class="bar"><div id="hullFill" class="fill hull"></div></div>
+      <span id="hullNum" class="res-num">100</span>
+    </div>
+    <div class="res"><span class="res-label">DATA</span><span id="dataNum" class="res-num">0</span></div>
+    <div class="res"><span class="res-label">ORE</span><span id="oreNum" class="res-num">0</span></div>
+    <div class="res"><span class="res-label">CREDITS</span><span id="credNum" class="res-num">0</span></div>
+    <div id="objective" class="objective">Survey planets: 0 / 8</div>
+  </div>
+
+  <div id="log" aria-label="Discovery log"></div>
+
+  <div id="toast"></div>
+  <div id="prompt" class="hidden"></div>
+
+  <div id="hint">W/↑ thrust · A/D steer · Click autopilot · E scan / mine / dock / probe · Space boost · S brake · R reserve · P pause · M mute</div>
+
+  <div id="dock" class="panel hidden">
+    <h2>Wayfarer Station</h2>
+    <p class="dock-sub">Sell ore, refuel and repair. Undock when ready.</p>
+    <button id="dockSell">Sell ore</button>
+    <button id="dockFuel">Refuel</button>
+    <button id="dockRepair">Repair hull</button>
+    <button id="dockLeave" class="secondary">Undock (E)</button>
+    <p id="dockStatus" class="dock-status"></p>
+    <p class="dock-keys">Keys: 1 sell · 2 refuel · 3 repair · E undock</p>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="title-card">
+      <h1>STARLIGHT DRIFT</h1>
+      <p class="tagline">Pilot the survey ship SSV Starlight across sector 7G, Helios Reach.</p>
+      <p>Survey all 8 planets. Mine the belt. Sell ore at Wayfarer Station.
+         Probe the Shimmer — if you dare. Mind your fuel and hull.</p>
+      <button id="titleStart">Launch mission</button>
+      <p class="title-keys">W thrust · A/D steer · Click autopilot · E interact · Space boost · S brake · P pause · M mute</p>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="title-card">
+      <h1>PAUSED</h1>
+      <p>Press P to resume.</p>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="title-card">
+      <h1 id="endTitle">SECTOR SURVEYED</h1>
+      <p id="endBody"></p>
+      <button id="endRestart">Fly again (R)</button>
+    </div>
+  </div>
+
+  <div id="err"></div>
+</div>
+
+<script src="js/rng.js"></script>
+<script src="js/sector.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

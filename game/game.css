@@ -1,0 +1,111 @@
+/* Starlight Drift — interface styling. Dark glass panels over the canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #04060c; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #dfe8f2; }
+
+#stage { position: relative; width: 100vw; height: 100vh; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+.hidden { display: none !important; }
+
+/* ---- resource bar, top left ---- */
+#hud {
+  position: absolute; top: 12px; left: 12px;
+  background: rgba(8, 14, 28, 0.78); border: 1px solid rgba(120, 160, 210, 0.4);
+  border-radius: 8px; padding: 10px 12px; min-width: 300px;
+  pointer-events: none; backdrop-filter: blur(2px);
+}
+.res { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+.res-label { width: 58px; font-size: 11px; letter-spacing: 0.12em; color: #9ab8d8; }
+.bar { flex: 1; height: 9px; background: rgba(255, 255, 255, 0.12); border-radius: 5px; overflow: hidden; }
+.fill { height: 100%; border-radius: 5px; transition: width 0.15s linear; }
+.fill.fuel { background: linear-gradient(90deg, #ffb347, #ffcf5c); }
+.fill.hull { background: linear-gradient(90deg, #4da6ff, #7fd4ff); }
+.res-num { width: 34px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+.objective { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(120, 160, 210, 0.25);
+  font-size: 13px; color: #ffd76a; letter-spacing: 0.04em; }
+
+/* ---- discovery log, right ---- */
+#log {
+  position: absolute; top: 12px; right: 12px; width: 320px; max-height: 46vh;
+  overflow: hidden; display: flex; flex-direction: column; gap: 6px;
+  pointer-events: none;
+  /* The oldest entry fades out instead of cutting mid-line. */
+  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+}
+.log-item {
+  background: rgba(8, 14, 28, 0.72); border: 1px solid rgba(120, 160, 210, 0.28);
+  border-left: 3px solid #7fd4ff; border-radius: 6px; padding: 7px 10px;
+  font-size: 12.5px; line-height: 1.45; color: #c8d8ea;
+}
+.log-item:first-child { border-left-color: #5ce08a; color: #e8f2ff; }
+
+/* ---- toast + prompt + hint ---- */
+#toast {
+  position: absolute; top: 74px; left: 50%; transform: translateX(-50%);
+  background: rgba(20, 40, 24, 0.88); border: 1px solid rgba(92, 224, 138, 0.6);
+  color: #b8f5cd; font-size: 15px; font-weight: 600; letter-spacing: 0.03em;
+  padding: 9px 18px; border-radius: 8px; opacity: 0; transition: opacity 0.3s;
+  pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#prompt {
+  position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%);
+  background: rgba(8, 14, 28, 0.85); border: 1px solid rgba(255, 207, 92, 0.55);
+  color: #ffe08a; font-size: 14px; padding: 8px 16px; border-radius: 8px;
+  pointer-events: none; white-space: nowrap;
+}
+#hint {
+  position: absolute; bottom: 12px; left: 12px;
+  font-size: 11.5px; color: rgba(180, 200, 225, 0.75); letter-spacing: 0.02em;
+  pointer-events: none; text-shadow: 0 1px 2px #000;
+}
+
+/* ---- dock panel ---- */
+.panel {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: rgba(10, 18, 34, 0.94); border: 1px solid rgba(127, 212, 255, 0.5);
+  border-radius: 12px; padding: 22px 26px; width: 340px; text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+.panel h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: 0.06em; color: #7fd4ff; }
+.dock-sub { margin: 0 0 16px; font-size: 13px; color: #9ab8d8; }
+.panel button {
+  display: block; width: 100%; margin: 8px 0; padding: 10px;
+  background: #1d4a6b; color: #e8f2ff; border: 1px solid #3a7aa8; border-radius: 8px;
+  font-size: 14px; cursor: pointer;
+}
+.panel button:hover { background: #27618a; }
+.panel button.secondary { background: transparent; border-color: rgba(180, 200, 225, 0.4); }
+.dock-status { min-height: 18px; margin: 8px 0 0; font-size: 13px; color: #ff9a7a; }
+.dock-keys { margin: 4px 0 0; font-size: 11.5px; color: rgba(180, 200, 225, 0.7); }
+
+/* ---- full-screen overlays ---- */
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(3, 5, 12, 0.55);
+}
+/* Title screenshot staging: card top-left, sector visible on the right. */
+.overlay.shot-left { align-items: flex-start; justify-content: flex-start; }
+.overlay.shot-left .title-card { margin: 216px 0 0 48px; }
+.title-card {
+  text-align: center; max-width: 620px; padding: 36px 44px;
+  background: rgba(8, 14, 28, 0.82); border: 1px solid rgba(120, 160, 210, 0.4);
+  border-radius: 16px; box-shadow: 0 16px 60px rgba(0, 0, 0, 0.7);
+}
+.title-card h1 {
+  margin: 0 0 8px; font-size: 44px; letter-spacing: 0.14em;
+  background: linear-gradient(90deg, #7fd4ff, #ffe08a); -webkit-background-clip: text;
+  background-clip: text; color: transparent;
+}
+.tagline { font-size: 16px; color: #c8d8ea; margin: 0 0 12px; }
+.title-card p { font-size: 14px; line-height: 1.6; color: #aebfd6; }
+.title-card button {
+  margin-top: 14px; padding: 12px 34px; font-size: 16px; font-weight: 600;
+  background: #1d6b8a; color: #fff; border: 1px solid #5cb8d8; border-radius: 10px; cursor: pointer;
+}
+.title-card button:hover { background: #2580a8; }
+.title-keys { font-size: 12px; color: rgba(180, 200, 225, 0.75); margin-top: 18px; }
+
+#err { position: absolute; left: -9999px; top: -9999px; }
